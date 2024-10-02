@@ -1,1 +1,1 @@
-Visão Administrativa do projeto com mock integrado para simular o funcionamento completo
+Visão Administrativa Empresarial do projeto com mock integrado para simular o funcionamento completo
