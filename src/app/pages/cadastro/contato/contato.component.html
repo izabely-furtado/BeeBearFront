@@ -1,0 +1,62 @@
+<div class="row">
+    <div class="col-md-1" style="position: static;">
+        <app-menu-lateral-cadastro></app-menu-lateral-cadastro>
+    </div>
+    <div class="col-md-10">
+        <div class="card flex justify-content-center">
+            <p-breadcrumb class="max-w-full" [model]="items" [home]="home"></p-breadcrumb>
+        </div>
+        <p-card header="Contato">
+
+<div class="row" >
+    <div class="col-6">
+        <div class="field">
+            <label for="telefone">Telefone:</label>
+            <input type="text" pInputText id="telefone" [(ngModel)]="item.telefone" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.telefone">Telefone is required.</small>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="field">
+            <label for="whatsapp">Whatsapp:</label>
+            <input type="text" pInputText id="whatsapp" [(ngModel)]="item.whatsapp" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.whatsapp">whatsapp is required.</small>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="field">
+            <label for="instagram">Instagram:</label>
+            <input type="text" pInputText id="instagram" [(ngModel)]="item.instagram" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.instagram">Instagram is required.</small>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="field">
+            <label for="linkedin">Linkedin:</label>
+            <input type="text" pInputText id="linkedin" [(ngModel)]="item.linkedin" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.linkedin">Name is required.</small>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="field">
+            <label for="tiktok">Tiktok:</label>
+            <input type="text" pInputText id="tiktok" [(ngModel)]="item.tiktok" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.tiktok">tiktok is required.</small>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="field">
+            <label for="email">E-mail:</label>
+            <input type="text" pInputText id="email" [(ngModel)]="item.email" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.email">email is required.</small>
+        </div>
+    </div>
+    
+</div>
+<p-confirmDialog [style]="{ width: '40%' }"></p-confirmDialog>
+
+</p-card>
+
+</div>
+<div class="col-md-1"></div>
+</div>

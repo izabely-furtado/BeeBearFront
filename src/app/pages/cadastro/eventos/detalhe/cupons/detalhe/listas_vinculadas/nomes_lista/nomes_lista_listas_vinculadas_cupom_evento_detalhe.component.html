@@ -1,0 +1,77 @@
+    <!-- tabelinha a seguir -->
+
+    <div class="card">
+        <p-toast></p-toast>
+
+        <p-table
+            #dt
+            [value]="lista"
+            [rows]="10"
+            [paginator]="true"
+            [globalFilterFields]="['nome', 'documento', 'possui_perfil', 'perfil.imagem']"
+            [tableStyle]="{ 'max-width': '100%' }"
+            [(selection)]="selecteds"
+            [rowHover]="true"
+            dataKey="id"
+            currentPageReportTemplate="{first} à {last} de {totalRecords}"
+            [showCurrentPageReport]="true"
+        >
+            <ng-template pTemplate="caption">
+                    <p-toolbar>
+                        <ng-template pTemplate="left">
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Pesquisar..." />
+                            </span>
+                        </ng-template>
+                
+                        <ng-template pTemplate="right">
+                            <p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Importar" chooseLabel="Import" class="mr-2 inline-block"></p-fileUpload>
+                            <button pButton pRipple label="Exportar" icon="pi pi-upload" class="p-button-help"></button>
+                        </ng-template>
+                    </p-toolbar>
+                
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 4rem">
+                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th style="width: 4rem">Imagem</th>
+                    <th pSortableColumn="nome">Nome <p-sortIcon field="nome"></p-sortIcon></th>
+                    <th pSortableColumn="documento">Documento <p-sortIcon field="documento"></p-sortIcon></th>
+                    <th style="width: 8rem" pSortableColumn="possui_perfil">Possui Perfil <p-sortIcon field="possui_perfil"></p-sortIcon></th>
+
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="item"></p-tableCheckbox>
+                    </td>
+                    
+                    <td><img *ngIf="item.perfil != null && item.possui_perfil" [src]="'./assets/images/mock/' + item.perfil.imagem" [alt]="item.nome" width="50" class="shadow-4" /></td>
+                    <td>{{ item.nome }}</td>
+                    <td>{{ item.documento }}</td>
+                    <td><p-inputSwitch [(ngModel)]="item.possui_perfil " /></td>
+                    
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="flex align-items-center justify-content-between">Total: {{ lista ? lista.length : 0 }}</div>
+            </ng-template>
+        </p-table>
+    </div>
+    
+    <p-dialog [(visible)]="listasVinculadasDialog" [style]="{ width: '80%' }" header="Detalhes de Nome na Lista Vinculada ao Evento" [modal]="true" styleClass="p-fluid">
+        <ng-template pTemplate="content">
+
+            <app-nome_detalhe_nomes_lista_evento_detalhe  [idNomeLista]="item.id"></app-nome_detalhe_nomes_lista_evento_detalhe>
+            
+        </ng-template>
+        
+        <ng-template pTemplate="footer">
+            <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+            <button pButton pRipple label="Adicionar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+        </ng-template>
+    </p-dialog>

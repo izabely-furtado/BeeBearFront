@@ -1,0 +1,28 @@
+<div class="row">
+
+
+        <div class="col-5" *ngIf="item != null && item.id != null">
+            <img [src]="'./assets/images/mock/' + item.foto" [alt]="item.foto" class="block m-auto pb-3" *ngIf="item.foto" />
+            
+        </div>
+       
+    <div class="col-7">
+        <div class="field">
+            <label for="nome">Nome:</label>
+            <input type="text" pInputText id="nome" [(ngModel)]="item.nome" required autofocus />
+            <small class="p-error" *ngIf="submitted && !item.nome">Apelido is required.</small>
+        </div>
+        <div class="field">
+            <label for="descricao">Descrição:</label>
+            <textarea 
+                rows="5"
+                pInputTextarea 
+                id="descricao" 
+                [(ngModel)]="item.descricao" 
+                required autofocus>
+            </textarea>
+            <small class="p-error" *ngIf="submitted && !item.descricao">descricao is required.</small>
+        </div>
+    </div>
+    
+</div>

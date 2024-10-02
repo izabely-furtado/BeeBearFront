@@ -1,0 +1,51 @@
+<p-toolbar>
+    <div class="col-12">        
+    <p-dropdown [options]="getTiposOrigem()" 
+                    [(ngModel)]="item.origem" 
+                    [showClear]="true" 
+                    [style]="{'width':'100%'}"
+                    placeholder="Selecione se a regra já está cadastrado na empresa ou não"
+                    (onChange)="changeTipoOrigem()"
+                    [disabled]="editando">
+        </p-dropdown>
+    <br>               
+    
+        <p-dropdown *ngIf="carregaListagem()"
+                    [options]="lista" 
+                    [(ngModel)]="item" 
+                    [showClear]="true" 
+                    [style]="{'width':'100%'}"
+                    placeholder="Selecione a regra da empresa que deseja inserir ao evento"
+                    optionLabel="nome"
+                    (onChange)="changeRegraEmpresa()">
+        </p-dropdown>
+    </div>
+    
+
+</p-toolbar>
+<p-button *ngIf="openDetalhes() && item != null && item.id != null" [style]="{'width':'100%'}">Esta regra é apenas para visualização pois ele está cadastrado na empresa</p-button>
+<br>
+<div class="row" *ngIf="openDetalhes()">
+    <div class="col-12">
+        <div class="field">
+            <label for="nome">Nome:</label>
+            <input type="text" pInputText id="nome" [(ngModel)]="item.nome" required autofocus [disabled]="!editando" />
+            <small class="p-error" *ngIf="submitted && !item.nome">Apelido is required.</small>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="field">
+            <label for="descricao">Descrição:</label>
+            <textarea 
+                rows="5" 
+                pInputTextarea 
+                [(ngModel)]="item.descricao">
+            </textarea>
+
+            <!-- <input type="text" pInputText id="descricao" [(ngModel)]="item.descricao" required autofocus [disabled]="!editando" /> -->
+            <small class="p-error" *ngIf="submitted && !item.descricao">Descrição is required.</small>
+        </div>
+    </div>
+    
+    
+</div>

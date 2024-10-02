@@ -1,0 +1,82 @@
+<div class="card">
+    <p-toast></p-toast>
+    <p-table
+        #dt
+        [value]="lista"
+        [rows]="10"
+        [paginator]="false"
+        [globalFilterFields]="['usuario.nome', 'usuario.cpf', 'contato.telefone', 'permissoes']"
+        [tableStyle]="{ 'max-width': '100%' }"
+        [(selection)]="selecteds"
+        [rowHover]="true"
+        dataKey="id"
+        [showCurrentPageReport]="true"
+    >
+        <ng-template pTemplate="caption">
+                <p-toolbar>
+                    <ng-template pTemplate="left">
+                        <h5>{{yourTipo}}</h5>
+                    </ng-template>
+
+                    <ng-template pTemplate="right">
+                        <button pButton pRipple label="" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()"></button>
+                        <span class="p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Pesquisar..." />
+                        </span>
+                    </ng-template>
+            
+                   
+                </p-toolbar>
+            
+        </ng-template>
+        
+    </p-table>
+</div>
+
+<p-carousel 
+    [value]="lista" 
+    [numVisible]="5" 
+    [numScroll]="5" 
+    [circular]="true" 
+    [responsiveOptions]="responsiveOptions">
+        <ng-template let-item pTemplate="item">
+            <div class="border-1 surface-border border-round m-2 p-3">
+                <div class="mb-3">
+                    <div class="relative mx-auto">
+                        <div class="polaroid">
+                            <img [src]="'./assets/images/mock/' + item.produto.imagem" alt="5 Terre" style="width:100%; height: 350px; object-fit: cover;">
+                            <div class="container">
+                                <h6>{{ item.produto.nome }} - {{item.preco | currency:'BRL' }} - Qtd: {{item.quantidade_total}}</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3 font-medium">
+                    {{ item.name }}
+                </div>
+                <div class="flex justify-content-between align-items-center">
+                <div class="mt-0 font-semibold text-xl">
+                
+                </div>
+                <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="edit(item)" style="left: -20px; top: -200px;"></button>
+                <button pButton icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="delete(item)" style="left: -66px; top: -150px;"></button>
+                </div>
+            </div>
+        </ng-template>
+</p-carousel>
+
+
+<!-- dialogos -->
+<p-dialog [(visible)]="imagemDialog" [style]="{ width: '80%' }" header="Detalhes do Produto do Evento" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+
+        <app-produto_detalhe_evento_detalhe  [idProduto]="item.id"></app-produto_detalhe_evento_detalhe>
+        
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="Salvar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+    </ng-template>
+</p-dialog>
