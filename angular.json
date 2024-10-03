@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/bee-beer",
+            "outputPath": "dist/bee-bear-front",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "./node_modules/zone.js",

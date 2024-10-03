@@ -1,5 +1,5 @@
 {
-  "name": "bee-beer",
+  "name": "bee-bear-front",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -25,7 +25,7 @@
     "@angular/platform-browser-dynamic": "^16.1.5",
     "@angular/router": "^16.1.5",
     "@thiagocarmona/cep-aberto": "^1.0.4",
-    "bee-beer": "file:",
+    "bee-bear-front": "file:",
     "br-cidades-estados-nodejs": "^1.0.6",
     "cep-promise": "^4.4.0",
     "chart.js": "^4.3.0",

@@ -12,8 +12,6 @@ import { ParceiroComponent } from './pages/cadastro/parceiros/parceiros.componen
 import { ProdutoComponent } from './pages/cadastro/produtos/produtos.component';
 import { RegrasComponent } from './pages/cadastro/regras/regras.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
-import { GoodbyeComponent } from './pages/goodbye/goodbye.component';
-import { HelloComponent } from './pages/hello/hello.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { ColaboradoresPermissoesComponent } from './pages/permissoes/gerenciamento/colaboradores_permissoes.component';
 import { PermissoesComponent } from './pages/permissoes/permissoes.component';
@@ -30,8 +28,6 @@ import { IndexComponent } from './pages/index/index.component';
 
 const routes: Routes = [
   { path: '', component: IndexComponent },
-  { path: 'hello', component: HelloComponent },
-  { path: 'goodbye', component: GoodbyeComponent },
   { path: 'perfil', component: PerfilComponent },
   { path: 'empresa', component: EmpresaComponent },
   { path: 'eventos', component: EventosComponent },

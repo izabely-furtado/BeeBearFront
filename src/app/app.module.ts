@@ -142,8 +142,6 @@ import { ParceiroComponent } from './pages/cadastro/parceiros/parceiros.componen
 import { ProdutoComponent } from './pages/cadastro/produtos/produtos.component';
 import { RegrasComponent } from './pages/cadastro/regras/regras.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
-import { GoodbyeComponent } from './pages/goodbye/goodbye.component';
-import { HelloComponent } from './pages/hello/hello.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { ColaboradoresPermissoesComponent } from './pages/permissoes/gerenciamento/colaboradores_permissoes.component';
 import { ColaboradorDetalhePermissoesComponent } from './pages/permissoes/gerenciamento/detalhe/colaborador_detalhe_permissoes.component';
@@ -176,8 +174,6 @@ import { IndexComponent } from './pages/index/index.component';
 @NgModule({
   declarations: [
     AppComponent,
-    HelloComponent,
-    GoodbyeComponent,
     MenuPrincipalComponent,
     MenuLateralCadastroComponent,
     MenuLateralPermissoesComponent,
