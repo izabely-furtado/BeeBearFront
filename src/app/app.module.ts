@@ -170,6 +170,8 @@ import { TipoEventosComponent } from './pages/eventos/tipo/tipo_eventos.componen
 import { EventosComponent } from './pages/eventos/eventos.component';
 import { MenuLateralEventosComponent } from './components/menu-lateral/eventos/menu-lateral-eventos.component';
 import { IndexComponent } from './pages/index/index.component';
+import { ClientesComponent } from './pages/cadastro/clientes/clientes.component';
+import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clientes_detalhe.component';
 
 @NgModule({
   declarations: [
@@ -186,6 +188,8 @@ import { IndexComponent } from './pages/index/index.component';
     IndexComponent,
     PerfilComponent,
     EmpresaComponent,
+    ClientesComponent,
+    ClientesDetalheComponent,
     CadastroComponent,
     EventosComponent,
     TipoEventosComponent,

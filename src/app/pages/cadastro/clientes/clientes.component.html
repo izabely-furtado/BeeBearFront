@@ -1,0 +1,95 @@
+<div class="row">
+    <div class="col-md-1" style="position: static;">
+    </div>
+    <div class="col-md-10">
+        <div class="card flex justify-content-center">
+            <p-breadcrumb class="max-w-full" [model]="items" [home]="home"></p-breadcrumb>
+        </div>
+        <p-card header="Gerenciamento de Clientes">
+            
+                <!-- tabelinha a seguir -->
+
+                <div class="card">
+                    <p-toast></p-toast>
+                    <p-table
+                        #dt
+                        [value]="lista"
+                        [rows]="10"
+                        [paginator]="true"
+                        [globalFilterFields]="['id', 'nome_fantasia', 'cnpj', 'cnae', 'fundado_em', 'area_atuacao', 'plano_contratado.tipo']"
+                        [tableStyle]="{ 'min-width': '75rem' }"
+                        [(selection)]="selecteds"
+                        [rowHover]="true"
+                        dataKey="id"
+                        currentPageReportTemplate="{first} à {last} de {totalRecords}"
+                        [showCurrentPageReport]="true"
+                    >
+                        <ng-template pTemplate="caption">
+                                <p-toolbar>
+                                    <ng-template pTemplate="left">
+                                        <button pButton pRipple label="" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()"></button>
+                                        <button pButton pRipple [label]="Delete" icon="pi pi-trash" class="p-button-danger mr-2" (click)="deleteSelecteds()" [disabled]="!selecteds || !selecteds.length"></button>
+                                        <span class="p-input-icon-left">
+                                            <i class="pi pi-search"></i>
+                                            <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Pesquisar..." />
+                                        </span>
+                                    </ng-template>
+                            
+                                    <ng-template pTemplate="right">
+                                        <p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Importar" chooseLabel="Import" class="mr-2 inline-block"></p-fileUpload>
+                                        <button pButton pRipple label="Exportar" icon="pi pi-upload" class="p-button-help"></button>
+                                    </ng-template>
+                                </p-toolbar>
+                            
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width: 4rem">
+                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                                </th>
+                                <th style="width: 4rem">Imagem</th>
+                                <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
+                                <th pSortableColumn="nome_fantasia">Nome <p-sortIcon field="nome_fantasia"></p-sortIcon></th>
+                                <th pSortableColumn="cnpj">CNPJ <p-sortIcon field="cnpj"></p-sortIcon></th>
+                                <th pSortableColumn="cnae">CNAE <p-sortIcon field="cnae"></p-sortIcon></th>
+                                <th pSortableColumn="fundado_em">Fundado em <p-sortIcon field="fundado_em"></p-sortIcon></th>
+                                <th pSortableColumn="area_atuacao">Área de Atuação<p-sortIcon field="area_atuacao"></p-sortIcon></th>
+                                <th pSortableColumn="plano_contratado.tipo">Plano Contratado <p-sortIcon field="plano_contratado.tipo"></p-sortIcon></th>
+                                
+                                <th style="width: 8rem"></th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-item>
+                            <tr>
+                                <td>
+                                    <p-tableCheckbox [value]="item"></p-tableCheckbox>
+                                </td>
+                                <td><img [src]="'./assets/images/logo/' + item.identidade_visual.logo_fundo_claro" [alt]="item.identidade_visual.logo_fundo_claro" width="50" class="shadow-4" /></td>
+                                <td>{{ item.id }}</td>
+                                <td>{{ item.nome_fantasia }}</td>
+                                <td>{{ item.cnpj }}</td>
+                                <td>{{ item.cnae }}</td>
+                                <td>{{ item.fundado_em | date:'dd/MM/yyyy'}}</td>
+                                <td>{{ item.area_atuacao }}</td>
+                                <td>{{ item.plano_contratado.tipo }}</td>
+                                <td>
+                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="acessar(item.id)"></button>
+                                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="delete(item)"></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                            <div class="flex align-items-center justify-content-between">Total: {{ lista ? lista.length : 0 }}</div>
+                        </ng-template>
+                    </p-table>
+                </div>
+                
+                <p-confirmDialog [style]="{ width: '40%'}"></p-confirmDialog>
+
+            
+        </p-card>
+
+    </div>
+    <div class="col-md-1"></div>
+</div>
+

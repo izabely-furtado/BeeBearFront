@@ -25,11 +25,15 @@ import { ProdutosFaturamentoComponent } from './pages/faturamento/produtos/produ
 import { TipoEventosComponent } from './pages/eventos/tipo/tipo_eventos.component';
 import { EventosComponent } from './pages/eventos/eventos.component';
 import { IndexComponent } from './pages/index/index.component';
+import { ClientesComponent } from './pages/cadastro/clientes/clientes.component';
+import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clientes_detalhe.component';
 
 const routes: Routes = [
   { path: '', component: IndexComponent },
   { path: 'perfil', component: PerfilComponent },
   { path: 'empresa', component: EmpresaComponent },
+  { path: 'clientes', component: ClientesComponent },
+  { path: 'clientes/detalhe/:id', component: ClientesDetalheComponent },
   { path: 'eventos', component: EventosComponent },
   { path: 'eventos/tipo/:id', component: TipoEventosComponent },
   { path: 'ranking', component: RankingComponent },

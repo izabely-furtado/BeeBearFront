@@ -266,9 +266,9 @@ public static getItemsMenuFaturamento(): MenuItem[] {
   public static getItemsMenu() {
     return [
         {
-            label: 'Empresa',
+            label: 'Clientes',
             icon: './assets/images/3D-Icons/52.png',
-            url: './empresa',
+            url: './clientes',
             target: '_self'
         },
         // {

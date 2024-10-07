@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Empresa } from 'app/models/empresa/empresa';
 import { EmpresaService } from 'app/services/empresa.service';
@@ -17,16 +17,25 @@ export class EmpresaComponent {
   item?: Empresa;
   items: MenuItem[] | undefined;
 
-    home: MenuItem | undefined;
-    constructor(private service: EmpresaService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
+  home: MenuItem | undefined;
+  
+  private yourId: string = "";
+  @Input() set id(id: string) { this.yourId = id; }
+
+  constructor(private service: EmpresaService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
       this.getItem(1);
      }
 
     ngOnInit() {
-        this.items = [{ label: 'Empresa' }];
 
-        this.home = { icon: 'pi pi-home', routerLink: '/' };
-        
+      this.route.params.subscribe(params => {
+        this.yourId = params['id'];
+      });
+  
+      this.items = [{ label: 'Clientes', url: './clientes', target: '_self'}, 
+                    { label: 'Detalhe do Cliente' }];
+  
+      this.home = { icon: 'pi pi-home', routerLink: '/' };
         
     }
 
