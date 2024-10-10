@@ -40,6 +40,10 @@ export class RegrasComponent {
   constructor(private service: RegraService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute) { }
 
   ngOnInit() {
+    this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Regras' }];
+
+    this.home = { icon: 'pi pi-home', routerLink: '/' };
+    
     if (this.yourIdEvento != null) {
       this.getAllRegraesEvento();
     }

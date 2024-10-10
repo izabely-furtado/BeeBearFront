@@ -90,65 +90,36 @@ import { AppComponent } from './app.component';
 import { BackgroundCloudsComponent } from './components/background-clouds/background-clouds.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { MenuLateralCadastroComponent } from './components/menu-lateral/cadastro/menu-lateral-cadastro.component';
-import { MenuLateralPermissoesComponent } from './components/menu-lateral/permissoes/menu-lateral-permissoes.component';
+import { MenuLateralEventosComponent } from './components/menu-lateral/eventos/menu-lateral-eventos.component';
+import { MenuLateralFaturamentoComponent } from './components/menu-lateral/faturamento/menu-lateral-faturamento.component';
 import { MenuLateralRankingComponent } from './components/menu-lateral/ranking/menu-lateral-ranking.component';
 import { MenuPrincipalComponent } from './components/menu-principal/menu-principal.component';
 import { TerminalComponent } from './components/terminal/terminal.component';
 import { CadastroComponent } from './pages/cadastro/cadastro.component';
+import { ClientesComponent } from './pages/cadastro/clientes/clientes.component';
+import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clientes_detalhe.component';
 import { ColaboradorComponent } from './pages/cadastro/colaboradores/colaboradores.component';
-import { ContatosComponent } from './pages/cadastro/contato/contato.component';
 import { CuponsComponent } from './pages/cadastro/cupons/cupons.component';
 import { CupomDetalheComponent } from './pages/cadastro/cupons/detalhe/cupom_detalhe.component';
-import { EnderecoComponent } from './pages/cadastro/enderecos/enderecos.component';
-import { AreaMusicalEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/area_musical/area_musical_evento_detalhe.component';
-import { MusicoDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/area_musical/musicos/detalhe/musico_detalhe_evento_detalhe.component';
-import { MusicosEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/area_musical/musicos/musicos_evento_detalhe.component';
-import { PlaylistDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/area_musical/playlists/detalhe/playlist_detalhe_evento_detalhe.component';
-import { PlaylistsEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/area_musical/playlists/playlists_evento_detalhe.component';
-import { ColaboradoresEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/colaboradores/colaboradores_evento_detalhe.component';
-import { ColaboradorDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/colaboradores/detalhe/colaborador_detalhe_evento_detalhe.component';
-import { ContatosEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/contato/contato_evento_detalhe.component';
-import { CuponsEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/cupons/cupons_evento_detalhe.component';
-import { CupomDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/cupons/detalhe/cupom_detalhe_evento_detalhe.component';
-import { ListasVinculadasCuponsEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/cupons/detalhe/listas_vinculadas/listas_vinculadas_cupom_evento_detalhe.component';
-import { NomesListaVinculadasCupomEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/cupons/detalhe/listas_vinculadas/nomes_lista/nomes_lista_listas_vinculadas_cupom_evento_detalhe.component';
-import { EnderecoEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/endereco/endereco_evento_detalhe.component';
-import { EventoDetalheComponent } from './pages/cadastro/eventos/detalhe/evento_detalhe.component';
-import { ImagemDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/imagens/detalhe/imagem_detalhe_evento_detalhe.component';
-import { ImagensEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/imagens/imagens_evento_detalhe.component';
-import { CuponsListaEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/listas_desconto/detalhe/cupons_lista/cupons_lista_evento_detalhe.component';
-import { CupomDetalheCuponsListaEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/listas_desconto/detalhe/cupons_lista/detalhe/cupom_detalhe_cupons_lista_evento_detalhe.component';
-import { ListaDescontoDetalheListasDescontoEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/listas_desconto/detalhe/lista_desconto_detalhe_listas_desconto_evento_detalhe.component';
-import { NomeDetalheNomesListaEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/listas_desconto/detalhe/nomes_lista/detalhe/nome_detalhe_nomes_lista_evento_detalhe.component';
-import { NomesListaEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/listas_desconto/detalhe/nomes_lista/nomes_lista_evento_detalhe.component';
-import { ListasDescontoEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/listas_desconto/listas_desconto_evento_detalhe.component';
-import { IngressoDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/lotes_ingressos/detalhe/ingressos/detalhe/ingresso_detalhe_evento_detalhe.component';
-import { IngressosEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/lotes_ingressos/detalhe/ingressos/ingressos_evento_detalhe.component';
-import { LoteDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/lotes_ingressos/detalhe/lote_detalhe_evento_detalhe.component';
-import { LotesIngressosEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/lotes_ingressos/lotes_ingressos_evento_detalhe.component';
-import { ParceiroDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/parceiros/detalhe/parceiro_detalhe_evento_detalhe.component';
-import { ParceirosEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/parceiros/parceiros_evento_detalhe.component';
-import { ProdutoDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/produtos/detalhe/produto_detalhe_evento_detalhe.component';
-import { ProdutosEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/produtos/produtos_evento_detalhe.component';
-import { ProdutosTipoEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/produtos/tipo/produtos_tipo_evento_detalhe.component';
-import { RegraDetalheEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/regras/detalhe/regra_detalhe_evento_detalhe.component';
-import { RegrasEventoDetalheComponent } from './pages/cadastro/eventos/detalhe/regras/regras_evento_detalhe.component';
-import { EventoComponent } from './pages/cadastro/eventos/evento.component';
 import { IngressoDetalheComponent } from './pages/cadastro/lotes_ingressos/detalhe/ingressos/detalhe/ingresso_detalhe.component';
 import { IngressosComponent } from './pages/cadastro/lotes_ingressos/detalhe/ingressos/ingressos.component';
 import { LoteDetalheComponent } from './pages/cadastro/lotes_ingressos/detalhe/lote_detalhe.component';
 import { LotesIngressosComponent } from './pages/cadastro/lotes_ingressos/lotes_ingressos.component';
-import { ParceiroComponent } from './pages/cadastro/parceiros/parceiros.component';
+import { PlanoContratoDetalheComponent } from './pages/cadastro/planos_contrato/detalhe/plano_contrato_detalhe.component';
+import { PlanoContratoComponent } from './pages/cadastro/planos_contrato/planos_contrato.component';
 import { ProdutoComponent } from './pages/cadastro/produtos/produtos.component';
 import { RegrasComponent } from './pages/cadastro/regras/regras.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
-import { GoodbyeComponent } from './pages/goodbye/goodbye.component';
-import { HelloComponent } from './pages/hello/hello.component';
+import { EventosComponent } from './pages/eventos/eventos.component';
+import { TipoEventosComponent } from './pages/eventos/tipo/tipo_eventos.component';
+import { EventosFaturamentoComponent } from './pages/faturamento/eventos/eventos_faturamento.component';
+import { FaturamentoComponent } from './pages/faturamento/faturamento.component';
+import { GeralFaturamentoComponent } from './pages/faturamento/geral/geral_faturamento.component';
+import { ProdutosFaturamentoComponent } from './pages/faturamento/produtos/produtos_faturamento.component';
+import { IndexComponent } from './pages/index/index.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
-import { ColaboradoresPermissoesComponent } from './pages/permissoes/gerenciamento/colaboradores_permissoes.component';
-import { ColaboradorDetalhePermissoesComponent } from './pages/permissoes/gerenciamento/detalhe/colaborador_detalhe_permissoes.component';
-import { PermissoesComponent } from './pages/permissoes/permissoes.component';
 import { RankingComponent } from './pages/ranking/ranking.component';
+import { TempoRankingComponent } from './pages/ranking/tempo/tempo_ranking.component';
 import { TipoRankingComponent } from './pages/ranking/tipo/tipo_ranking.component';
 import { ColaboradorService } from './services/colaborador.service';
 import { ContatoService } from './services/contato.service';
@@ -162,26 +133,12 @@ import { ProdutoService } from './services/produto.service';
 import { RegraService } from './services/regras.service';
 import { UsuarioService } from './services/usuario.service';
 import { PermissoesService } from './utils/permissoes.list';
-import { TempoRankingComponent } from './pages/ranking/tempo/tempo_ranking.component';
-import { FaturamentoComponent } from './pages/faturamento/faturamento.component';
-import { GeralFaturamentoComponent } from './pages/faturamento/geral/geral_faturamento.component';
-import { EventosFaturamentoComponent } from './pages/faturamento/eventos/eventos_faturamento.component';
-import { ProdutosFaturamentoComponent } from './pages/faturamento/produtos/produtos_faturamento.component';
-import { MenuLateralFaturamentoComponent } from './components/menu-lateral/faturamento/menu-lateral-faturamento.component';
-import { TipoEventosComponent } from './pages/eventos/tipo/tipo_eventos.component';
-import { EventosComponent } from './pages/eventos/eventos.component';
-import { MenuLateralEventosComponent } from './components/menu-lateral/eventos/menu-lateral-eventos.component';
-import { IndexComponent } from './pages/index/index.component';
-import { PlanoContratadoComponent } from './pages/plano_contratado/plano_contratado.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HelloComponent,
-    GoodbyeComponent,
     MenuPrincipalComponent,
     MenuLateralCadastroComponent,
-    MenuLateralPermissoesComponent,
     MenuLateralRankingComponent,
     MenuLateralFaturamentoComponent,
     MenuLateralEventosComponent,
@@ -191,11 +148,13 @@ import { PlanoContratadoComponent } from './pages/plano_contratado/plano_contrat
     IndexComponent,
     PerfilComponent,
     EmpresaComponent,
-    PlanoContratadoComponent,
+    ClientesComponent,
+    ClientesDetalheComponent,
+    PlanoContratoComponent,
+    PlanoContratoDetalheComponent,
     CadastroComponent,
     EventosComponent,
     TipoEventosComponent,
-    PermissoesComponent,
     RankingComponent,
     TipoRankingComponent,
     TempoRankingComponent,
@@ -203,54 +162,15 @@ import { PlanoContratadoComponent } from './pages/plano_contratado/plano_contrat
     EventosFaturamentoComponent,
     ProdutosFaturamentoComponent,
     FaturamentoComponent,
-    ColaboradorDetalhePermissoesComponent,
-    ColaboradoresPermissoesComponent,
     ProdutoComponent,
-    EnderecoComponent,
     ColaboradorComponent,
     RegrasComponent,
     CuponsComponent,
     CupomDetalheComponent,
-    ContatosComponent,
     LotesIngressosComponent,
     LoteDetalheComponent,
     IngressosComponent,
     IngressoDetalheComponent,
-    EventoComponent,
-    EventoDetalheComponent,
-    AreaMusicalEventoDetalheComponent,
-    PlaylistDetalheEventoDetalheComponent,
-    PlaylistsEventoDetalheComponent,
-    MusicosEventoDetalheComponent,
-    MusicoDetalheEventoDetalheComponent,
-    ColaboradoresEventoDetalheComponent,
-    ColaboradorDetalheEventoDetalheComponent,
-    RegraDetalheEventoDetalheComponent,
-    CupomDetalheEventoDetalheComponent,
-    ContatosEventoDetalheComponent,
-    CuponsEventoDetalheComponent,
-    ListasVinculadasCuponsEventoDetalheComponent,
-    ListaDescontoDetalheListasDescontoEventoDetalheComponent,
-    NomesListaVinculadasCupomEventoDetalheComponent,
-    NomesListaEventoDetalheComponent,
-    CuponsListaEventoDetalheComponent,
-    CupomDetalheCuponsListaEventoDetalheComponent,
-    NomeDetalheNomesListaEventoDetalheComponent,
-    EnderecoEventoDetalheComponent,
-    ImagensEventoDetalheComponent,
-    ImagemDetalheEventoDetalheComponent,
-    ListasDescontoEventoDetalheComponent,
-    LotesIngressosEventoDetalheComponent,
-    LoteDetalheEventoDetalheComponent,
-    IngressosEventoDetalheComponent,
-    IngressoDetalheEventoDetalheComponent,
-    ProdutosEventoDetalheComponent,
-    ProdutoDetalheEventoDetalheComponent,
-    ProdutosTipoEventoDetalheComponent,
-    RegrasEventoDetalheComponent,
-    ParceirosEventoDetalheComponent,
-    ParceiroDetalheEventoDetalheComponent,
-    ParceiroComponent
   ],
   imports: [
     BrowserModule,

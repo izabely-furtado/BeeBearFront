@@ -34,7 +34,10 @@ export class IngressoDetalheComponent {
 
   private yourIdEmpresa: number = 1;
   private yourIdIngresso: string = "";
+  private yourIdLote: string = ""
   @Input() set idIngresso(id: string) { this.yourIdIngresso = id; }
+  @Input() set idLote(id: string) { this.yourIdLote = id; }
+  
 
   constructor(private service: IngressoService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute) { }
 

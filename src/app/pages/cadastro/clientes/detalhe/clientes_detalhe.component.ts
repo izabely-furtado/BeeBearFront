@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Empresa } from 'app/models/empresa/empresa';
-import { EmpresaService } from 'app/services/empresa.service';
+import { Cliente } from 'app/models/empresa/cliente';
+import { ClienteService } from 'app/services/cliente.service';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 
 @Component({
@@ -14,7 +14,7 @@ export class ClientesDetalheComponent {
   teste = undefined;
   valid = false;
 
-  item?: Empresa;
+  item?: Cliente;
   items: MenuItem[] | undefined;
 
   home: MenuItem | undefined;
@@ -22,7 +22,7 @@ export class ClientesDetalheComponent {
   private yourId: string = "";
   @Input() set id(id: string) { this.yourId = id; }
 
-  constructor(private service: EmpresaService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
+  constructor(private service: ClienteService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
       this.getItem(1);
      }
 
@@ -39,8 +39,8 @@ export class ClientesDetalheComponent {
         
     }
 
-    getItem(idEmpresa: number) {
-      this.service.getEmpresaById(+idEmpresa).subscribe(
+    getItem(idCliente: number) {
+      this.service.getClienteById(+idCliente).subscribe(
         data => {
           this.item = data
         },

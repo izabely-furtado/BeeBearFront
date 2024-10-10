@@ -1,5 +1,6 @@
 <div class="row">
     <div class="col-md-1" style="position: static;">
+        <app-menu-lateral-cadastro></app-menu-lateral-cadastro>
     </div>
     <div class="col-md-10">
         <div class="card flex justify-content-center">
@@ -64,13 +65,13 @@
                                 <td>
                                     <p-tableCheckbox [value]="item"></p-tableCheckbox>
                                 </td>
-                                <td><img [src]="'./assets/images/logo/' + item.identidade_visual.logo_fundo_claro" [alt]="item.identidade_visual.logo_fundo_claro" width="50" class="shadow-4" /></td>
-                                <td>{{ item.id }}</td>
-                                <td>{{ item.nome_fantasia }}</td>
-                                <td>{{ item.cnpj }}</td>
-                                <td>{{ item.cnae }}</td>
-                                <td>{{ item.fundado_em | date:'dd/MM/yyyy'}}</td>
-                                <td>{{ item.area_atuacao }}</td>
+                                <td><img [src]="'./assets/images/logo/' + item.empresa.identidade_visual.logo_fundo_claro" [alt]="item.identidade_visual.logo_fundo_claro" width="50" class="shadow-4" /></td>
+                                <td>{{ item.empresa.id }}</td>
+                                <td>{{ item.empresa.nome_fantasia }}</td>
+                                <td>{{ item.empresa.cnpj }}</td>
+                                <td>{{ item.empresa.cnae }}</td>
+                                <td>{{ item.empresa.fundado_em | date:'dd/MM/yyyy'}}</td>
+                                <td>{{ item.empresa.area_atuacao }}</td>
                                 <td>{{ item.plano_contratado.tipo }}</td>
                                 <td>
                                     <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="acessar(item.id)"></button>

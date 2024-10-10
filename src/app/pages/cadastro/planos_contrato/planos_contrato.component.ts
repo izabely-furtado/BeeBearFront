@@ -7,11 +7,11 @@ import { ClienteService } from 'app/services/cliente.service';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 
 @Component({
-  selector: 'app-plano_contratado',
-  templateUrl: './plano_contratado.component.html',
-  styleUrls: ['./plano_contratado.component.scss']
+  selector: 'app-planos_contrato',
+  templateUrl: './planos_contrato.component.html',
+  styleUrls: ['./planos_contrato.component.scss']
 })
-export class PlanoContratadoComponent {
+export class PlanoContratoComponent {
   name = 'Jane';
   teste = undefined;
   valid = false;
@@ -30,11 +30,11 @@ export class PlanoContratadoComponent {
      }
 
     ngOnInit() {
-        this.items = [{ label: 'Plano Contratado' }];
+      this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Planos Contratado' }];
 
-        this.home = { icon: 'pi pi-home', routerLink: '/' };
+      this.home = { icon: 'pi pi-home', routerLink: '/' };
 
-        this.planosPossiveis = [PlanoContratadoMock.getMockIniciante(), PlanoContratadoMock.getMockIntermediario(), PlanoContratadoMock.getMockAvancado()]
+      this.planosPossiveis = [PlanoContratadoMock.getMockIniciante(), PlanoContratadoMock.getMockIntermediario(), PlanoContratadoMock.getMockAvancado()]
         
         
     }

@@ -27,34 +27,34 @@ export class MenuService {
   public static getItemsMenuCadastro(): MenuItem[] {
       return [
           
-        //   {
-        //       label: 'Permissões',
-        //       icon: './assets/images/3D-Icons/39.png',
-        //       url: './permissoes',
-        //       target: '_self'
-        //   },
           {
-              label: 'Endereços',
-              icon: './assets/images/3D-Icons/59.png',
-              url: './cadastro/enderecos',
+              label: 'Clientes',
+              icon: './assets/images/3D-Icons/60.png',
+              url: './cadastro/clientes',
               target: '_self'
-          },
-          {
-            label: 'Contato',
-            icon: './assets/images/3D-Icons/61.png',
-            url: './cadastro/contato',
-            target: '_self'
-          },
-          {
-            label: 'Parceiros',
-            icon: './assets/images/3D-Icons/67.png',
-            url: './cadastro/parceiros',
-            target: '_self'
           },
           {
             label: 'Colaboradores',
             icon: './assets/images/3D-Icons/70.png',
             url: './cadastro/colaboradores',
+            target: '_self'
+          },
+          {
+            label: 'Cupons',
+            icon: './assets/images/3D-Icons/66.png',
+            url: './cadastro/cupons',
+            target: '_self'
+          },
+          {
+            label: 'Lotes/Ingressos',
+            icon: './assets/images/3D-Icons/63.png',
+            url: './cadastro/lotes_ingressos',
+            target: '_self'
+          },
+          {
+            label: 'Planos de Contrato',
+            icon: './assets/images/3D-Icons/39.png',
+            url: './cadastro/planos_contratado',
             target: '_self'
           },
           {
@@ -69,92 +69,8 @@ export class MenuService {
               url: './cadastro/regras',
               target: '_self'
           },
-          {
-            label: 'Lotes/Ingressos',
-            icon: './assets/images/3D-Icons/63.png',
-            url: './cadastro/lotes_ingressos',
-            target: '_self'
-          },
-          {
-            label: 'Cupons',
-            icon: './assets/images/3D-Icons/66.png',
-            url: './cadastro/cupons',
-            target: '_self'
-          },
-          {
-              label: 'Eventos',
-              icon: './assets/images/3D-Icons/64.png',
-              url: './cadastro/eventos',
-              target: '_self'
-          }
       ];
   }
-
-  public static getItemsMenuPermissoes(): MenuItem[] {
-    return [
-        
-        {
-            label: 'Administrativo',
-            icon: './assets/images/3D-Icons/60.png',
-            url: './permissoes/Administrativo',
-            target: '_self'
-        },
-        {
-          label: 'Apenas visualização',
-          icon: './assets/images/3D-Icons/31.png',
-          url: './permissoes/Apenas%20visualização',
-          target: '_self'
-        },
-        {
-          label: 'Cadastro',
-          icon: './assets/images/3D-Icons/32.png',
-          url: './permissoes/Cadastro',
-          target: '_self'
-        },
-        {
-            label: 'Eventos',
-            icon: './assets/images/3D-Icons/64.png',
-            url: './permissoes/Eventos',
-            target: '_self'
-        },
-        {
-          label: 'Influencer',
-          icon: './assets/images/3D-Icons/8.png',
-          url: './permissoes/Influencer',
-          target: '_self'
-        },
-        {
-            label: 'Lotes/Ingressos',
-            icon: './assets/images/3D-Icons/66.png',
-            url: './permissoes/Ingressos',
-            target: '_self'
-        },
-        {
-            label: 'Musical',
-            icon: './assets/images/3D-Icons/72.png',
-            url: './permissoes/Musical',
-            target: '_self'
-        },
-        {
-          label: 'Controle de Estoque',
-          icon: './assets/images/3D-Icons/17.png',
-          url: './permissoes/Controle%20de%20Estoque',
-          target: '_self'
-        },
-        {
-            label: 'Recursos Humanos',
-            icon: './assets/images/3D-Icons/70.png',
-            url: './permissoes/Recursos%20Humanos',
-            target: '_self'
-        },
-        {
-            label: 'Investidor',
-            icon: './assets/images/3D-Icons/52.png',
-            url: './permissoes/Investidor',
-            target: '_self'
-        }
-    ];
-}
 
 public static getItemsMenuRanking(): MenuItem[] {
   return [
@@ -271,12 +187,6 @@ public static getItemsMenuFaturamento(): MenuItem[] {
             url: './empresa',
             target: '_self'
         },
-        // {
-        //     label: 'Visão Empresarial',
-        //     icon: './assets/images/3D-Icons/23.png',
-        //     url: './visao',
-        //     target: '_self'
-        // },
         {
             label: 'Cadastros',
             icon: './assets/images/3D-Icons/32.png',
@@ -290,12 +200,6 @@ public static getItemsMenuFaturamento(): MenuItem[] {
             target: '_self'
         },
         {
-            label: 'Permissões',
-            icon: './assets/images/3D-Icons/35.png',
-            url: './permissoes',
-            target: '_self'
-        },
-        {
             label: 'Ranking',
             icon: './assets/images/3D-Icons/55.png',
             url: './ranking',
@@ -305,12 +209,6 @@ public static getItemsMenuFaturamento(): MenuItem[] {
             label: 'Faturamento',
             icon: './assets/images/3D-Icons/19.png',
             url: './faturamento',
-            target: '_self'
-        },
-        {
-            label: 'Plano Contratado',
-            icon: './assets/images/3D-Icons/39.png',
-            url: './plano_contratado',
             target: '_self'
         },
         {

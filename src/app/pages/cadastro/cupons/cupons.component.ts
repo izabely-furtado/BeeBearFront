@@ -43,6 +43,10 @@ export class CuponsComponent {
 
 
   ngOnInit() {
+    this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Cupons' }];
+
+    this.home = { icon: 'pi pi-home', routerLink: '/' };
+
     if (this.yourIdEvento != null) {
       this.getAllCupomesEvento();
     }

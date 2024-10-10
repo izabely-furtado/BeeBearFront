@@ -10,35 +10,35 @@
 
                     <div class="field">
                         <label for="razao_social">Razão Social:</label>
-                        <input type="text" pInputText id="razao_social" [(ngModel)]="item.razao_social" required autofocus />
+                        <input type="text" pInputText id="razao_social" [(ngModel)]="item.empresa.razao_social" required autofocus />
                         <small class="p-error" *ngIf="submitted && !item.razao_social">Apelido is required.</small>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="field">
                         <label for="nome_fantasia">Nome Fantasia:</label>
-                        <input type="text" pInputText id="nome_fantasia" [(ngModel)]="item.nome_fantasia" required autofocus />
+                        <input type="text" pInputText id="nome_fantasia" [(ngModel)]="item.empresa.nome_fantasia" required autofocus />
                         <small class="p-error" *ngIf="submitted && !item.nome_fantasia">Apelido is required.</small>
                     </div>
                 </div>
                 <div class="col-3">
                     <div class="field">
                         <label for="cnpj">CNPJ:</label>
-                        <input type="text" pInputText id="cnpj" [(ngModel)]="item.cnpj" required autofocus />
+                        <input type="text" pInputText id="cnpj" [(ngModel)]="item.empresa.cnpj" required autofocus />
                         <small class="p-error" *ngIf="submitted && !item.cnpj">Apelido is required.</small>
                     </div>
                 </div>
                 <div class="col-3">
                     <div class="field">
                         <label for="cnae">CNAE:</label>
-                        <input type="text" pInputText id="cep" [(ngModel)]="item.cnae" required autofocus />
+                        <input type="text" pInputText id="cep" [(ngModel)]="item.empresa.cnae" required autofocus />
                         <small class="p-error" *ngIf="submitted && !item.cnae">CPF is required.</small>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="field">
                         <label for="area_atuacao">Área de Atuação:</label>
-                        <input type="text" pInputText id="area_atuacao" [(ngModel)]="item.area_atuacao" required autofocus />
+                        <input type="text" pInputText id="area_atuacao" [(ngModel)]="item.empresa.area_atuacao" required autofocus />
                         <small class="p-error" *ngIf="submitted && !item.area_atuacao">CPF is required.</small>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
                         <label for="fundado_em">Fundado em:</label>
                         <br>
                         <p-calendar [(ngModel)]="item.fundado_em" dateFormat="dd/mm/yy" required autofocus></p-calendar>
-                        <small class="p-error" *ngIf="submitted && !item.fundado_em">fundado_em is required.</small>
+                        <small class="p-error" *ngIf="submitted && !item.empresa.fundado_em">fundado_em is required.</small>
                     </div>
                 </div>
                 <div class="col-3">
@@ -62,7 +62,7 @@
                  <div class="col-1">
                     <div class="field">
                         <label>Paleta:</label>
-                        <p-colorPicker [(ngModel)]="item.identidade_visual.paleta.cor_principal"></p-colorPicker>
+                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_principal"></p-colorPicker>
                     </div>
                 </div>
                 <div class="col-1">
@@ -74,19 +74,19 @@
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.identidade_visual.paleta.cor_texto"></p-colorPicker>
+                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_texto"></p-colorPicker>
                     </div>
                 </div>
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.identidade_visual.paleta.cor_background"></p-colorPicker>
+                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_background"></p-colorPicker>
                     </div>
                 </div>
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.identidade_visual.paleta.cor_realce"></p-colorPicker>
+                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_realce"></p-colorPicker>
                     </div>
                 </div>
 

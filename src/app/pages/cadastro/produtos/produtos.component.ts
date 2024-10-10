@@ -28,7 +28,7 @@ export class ProdutoComponent {
   constructor(private service: ProdutoService, private messageService: MessageService, private confirmationService: ConfirmationService) { }
 
   ngOnInit() {
-    this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Produto' }];
+    this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Produtos' }];
 
     this.home = { icon: 'pi pi-home', routerLink: '/' };
 

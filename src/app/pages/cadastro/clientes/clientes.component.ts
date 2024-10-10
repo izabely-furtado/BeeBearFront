@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Empresa } from 'app/models/empresa/empresa';
+import { Cliente } from 'app/models/empresa/cliente';
 import { PlanoContratado } from 'app/models/empresa/plano-contratado';
 import { TipoPermissaoEnum, TipoPermissaoEnumMock } from 'app/models/enum/tipo-permissao.enum';
-import { EmpresaService } from 'app/services/empresa.service';
+import { ClienteService } from 'app/services/cliente.service';
 import { GeralUtil } from 'app/utils/geral.util';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 
@@ -17,18 +17,18 @@ export class ClientesComponent {
   home: MenuItem | undefined;
 
   dialog: boolean = false;
-  lista!: Empresa[];
-  item!: Empresa;
-  selecteds!: Empresa[] | null;
+  lista!: Cliente[];
+  item!: Cliente;
+  selecteds!: Cliente[] | null;
 
   submitted: boolean = false;
 
   permissoes: TipoPermissaoEnum[] = TipoPermissaoEnumMock.getMockArray();
 
-  constructor(private service: EmpresaService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) { }
+  constructor(private service: ClienteService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) { }
 
   ngOnInit() {
-    this.items = [{ label: 'Clientes' }];
+    this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Clientes' }];
 
     this.home = { icon: 'pi pi-home', routerLink: '/' };
 
@@ -37,14 +37,14 @@ export class ClientesComponent {
 
   openNew() {
     this.submitted = false;
-    this.item = {} as Empresa;
+    this.item = {} as Cliente;
     this.item.plano_contratado = {} as PlanoContratado;
 
     this.dialog = true;
   }
 
   getAll() {
-    this.service.getAllEmpresas().subscribe(
+    this.service.getAllClientes().subscribe(
       data => {
         this.lista = data
       },
@@ -68,15 +68,15 @@ export class ClientesComponent {
     });
   }
 
-  edit(item: Empresa) {
+  edit(item: Cliente) {
     this.item = { ...item };
     //fazer o check nos itens existentes no enum do item
     this.dialog = true;
   }
 
-  delete(item: Empresa) {
+  delete(item: Cliente) {
     this.confirmationService.confirm({
-      message: 'Você tem certeza que deseja deletar ' + item.nome_fantasia + '?',
+      message: 'Você tem certeza que deseja deletar ' + item.empresa.nome_fantasia + '?',
       header: 'Confirmar',
       icon: 'pi pi-exclamation-triangle',
       accept: () => {
@@ -94,7 +94,7 @@ export class ClientesComponent {
   save() {
     this.submitted = true;
 
-    if (this.item.nome_fantasia?.trim()) {
+    if (this.item.empresa.nome_fantasia?.trim()) {
       if (this.item.id) {
         this.lista[this.findIndexById(this.item.id)] = this.item;
         this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Item Atualizado', life: 3000 });

@@ -39,6 +39,11 @@ export class LotesIngressosComponent {
 
   
   ngOnInit() {
+
+    this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Lotes/Ingressos' }];
+
+    this.home = { icon: 'pi pi-home', routerLink: '/' };
+
     if (this.yourIdEvento != null) {
       this.getAllLoteesEvento();
     }
