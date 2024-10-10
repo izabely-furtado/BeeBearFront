@@ -7,8 +7,6 @@ import { IdentidadeVisual, IdentidadeVisualMock } from "./identidade-visual";
 import { Endereco, EnderecoMock } from "../endereco/endereco";
 import { Parceiro } from "./parceiro";
 import { Contato, ContatoMock } from "../colaborador/contato";
-import { TipoPlanoContratadoEnum } from "../enum/tipo-plano-contratado.enum";
-import { PlanoContratado, PlanoContratadoMock } from "./plano-contratado";
 
 export interface Empresa {
     id: number
@@ -28,8 +26,7 @@ export interface Empresa {
     funcionarios?: Colaborador[]
     enderecos?: Endereco[]
     parceiros?: Parceiro[]
-
-    plano_contratado: PlanoContratado //definir esse tipo depois na cliente empresarial
+    
     
     valido?: boolean
 }
@@ -55,7 +52,6 @@ export class EmpresaMock {
             funcionarios: ColaboradorMock.getMockArray(10),
             enderecos: EnderecoMock.getMockArray(3),
             valido: MockRandom.getBoolean(),
-            plano_contratado: PlanoContratadoMock.getMock()
         };
     }
 
@@ -77,7 +73,6 @@ export class EmpresaMock {
             funcionarios: ColaboradorMock.getMockArray(10),
             enderecos: EnderecoMock.getMockArray(3),
             valido: MockRandom.getBoolean(),
-            plano_contratado: PlanoContratadoMock.getMock()
         };
     }
 
@@ -99,7 +94,6 @@ export class EmpresaMock {
             funcionarios: ColaboradorMock.getMockArray(10),
             enderecos: EnderecoMock.getMockArray(3),
             valido: MockRandom.getBoolean(),
-            plano_contratado: PlanoContratadoMock.getMock()
         };
     }
 

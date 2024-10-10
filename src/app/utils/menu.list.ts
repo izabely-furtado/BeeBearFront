@@ -266,9 +266,9 @@ public static getItemsMenuFaturamento(): MenuItem[] {
   public static getItemsMenu() {
     return [
         {
-            label: 'Clientes',
+            label: 'Empresa',
             icon: './assets/images/3D-Icons/52.png',
-            url: './clientes',
+            url: './empresa',
             target: '_self'
         },
         // {
@@ -305,6 +305,12 @@ public static getItemsMenuFaturamento(): MenuItem[] {
             label: 'Faturamento',
             icon: './assets/images/3D-Icons/19.png',
             url: './faturamento',
+            target: '_self'
+        },
+        {
+            label: 'Plano Contratado',
+            icon: './assets/images/3D-Icons/39.png',
+            url: './plano_contratado',
             target: '_self'
         },
         {

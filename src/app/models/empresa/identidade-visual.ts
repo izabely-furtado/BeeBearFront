@@ -19,7 +19,7 @@ export class IdentidadeVisualMock {
     public static getMock(): IdentidadeVisual {
         return {
             id: MockRandom.getInteger(1, 100),
-            logo_fundo_claro: MockRandom.getInteger(1, 65) + ".png",
+            logo_fundo_claro: MockRandom.getInteger(1, 100) + '.png',
             logo_fundo_escuro: ImagemMock.getMock(),
             paleta: PaletaMock.getMock(),
             imagens: ImagemMock.getMockArray(10),

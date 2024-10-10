@@ -4,7 +4,7 @@
         <div class="card flex justify-content-center">
             <p-breadcrumb class="max-w-full" [model]="items" [home]="home"></p-breadcrumb>
         </div>
-        <p-card [header]="item.nome_fantasia">
+        <p-card header="Empresa">
             <div class="row">    
                 <div class="col-6">
 
@@ -94,16 +94,7 @@
 
                 </div>
             
-
-                
-
-
-               
-  <button *ngIf="item.plano_contratado.tipo == 'Starter'" pButton class="p-button-warning" [style]="{'width':'100%'}" (click)="openEndereco()">Plano Contratado: {{item.plano_contratado.tipo}}</button>
-  <button *ngIf="item.plano_contratado.tipo == 'Pro'" pButton class="p-button-success" [style]="{'width':'100%'}" (click)="openEndereco()">Plano Contratado: {{item.plano_contratado.tipo}}</button>
-  <button *ngIf="item.plano_contratado.tipo == 'Premium'" pButton class="p-button-help" [style]="{'width':'100%'}" (click)="openEndereco()">Plano Contratado: {{item.plano_contratado.tipo}}</button>
-  
-  <p-toolbar>
+<p-toolbar>
     <button pButton pRipple icon="pi pi-map-marker" class="p-button-rounded p-button-danger mr-2" pTooltip="Endereço" (click)="openEndereco()"></button>
     <button pButton pRipple icon="pi pi-phone" class="p-button-rounded p-button-success mr-2" pTooltip="Contato" (click)="openContatos()"></button>
     <button pButton pRipple icon="pi pi-calendar" class="p-button-rounded p-button-help mr-2" pTooltip="Lotes/Ingressos" (click)="openLotesIngressos()"></button>

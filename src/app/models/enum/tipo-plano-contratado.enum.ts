@@ -1,7 +1,7 @@
 export enum TipoPlanoContratadoEnum {
-    iniciante = 'Starter',
-    intermediário = 'Pro',
-    avançado = 'Premium'
+    iniciante = 'STARTER',
+    intermediário = 'PRO',
+    avançado = 'PREMIUM'
 }
   
 

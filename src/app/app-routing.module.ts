@@ -12,6 +12,8 @@ import { ParceiroComponent } from './pages/cadastro/parceiros/parceiros.componen
 import { ProdutoComponent } from './pages/cadastro/produtos/produtos.component';
 import { RegrasComponent } from './pages/cadastro/regras/regras.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
+import { GoodbyeComponent } from './pages/goodbye/goodbye.component';
+import { HelloComponent } from './pages/hello/hello.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { ColaboradoresPermissoesComponent } from './pages/permissoes/gerenciamento/colaboradores_permissoes.component';
 import { PermissoesComponent } from './pages/permissoes/permissoes.component';
@@ -25,15 +27,15 @@ import { ProdutosFaturamentoComponent } from './pages/faturamento/produtos/produ
 import { TipoEventosComponent } from './pages/eventos/tipo/tipo_eventos.component';
 import { EventosComponent } from './pages/eventos/eventos.component';
 import { IndexComponent } from './pages/index/index.component';
-import { ClientesComponent } from './pages/cadastro/clientes/clientes.component';
-import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clientes_detalhe.component';
+import { PlanoContratadoComponent } from './pages/plano_contratado/plano_contratado.component';
 
 const routes: Routes = [
   { path: '', component: IndexComponent },
+  { path: 'hello', component: HelloComponent },
+  { path: 'goodbye', component: GoodbyeComponent },
   { path: 'perfil', component: PerfilComponent },
+  { path: 'plano_contratado', component: PlanoContratadoComponent},
   { path: 'empresa', component: EmpresaComponent },
-  { path: 'clientes', component: ClientesComponent },
-  { path: 'clientes/detalhe/:id', component: ClientesDetalheComponent },
   { path: 'eventos', component: EventosComponent },
   { path: 'eventos/tipo/:id', component: TipoEventosComponent },
   { path: 'ranking', component: RankingComponent },

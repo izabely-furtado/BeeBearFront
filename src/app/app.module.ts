@@ -142,6 +142,8 @@ import { ParceiroComponent } from './pages/cadastro/parceiros/parceiros.componen
 import { ProdutoComponent } from './pages/cadastro/produtos/produtos.component';
 import { RegrasComponent } from './pages/cadastro/regras/regras.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
+import { GoodbyeComponent } from './pages/goodbye/goodbye.component';
+import { HelloComponent } from './pages/hello/hello.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { ColaboradoresPermissoesComponent } from './pages/permissoes/gerenciamento/colaboradores_permissoes.component';
 import { ColaboradorDetalhePermissoesComponent } from './pages/permissoes/gerenciamento/detalhe/colaborador_detalhe_permissoes.component';
@@ -170,12 +172,13 @@ import { TipoEventosComponent } from './pages/eventos/tipo/tipo_eventos.componen
 import { EventosComponent } from './pages/eventos/eventos.component';
 import { MenuLateralEventosComponent } from './components/menu-lateral/eventos/menu-lateral-eventos.component';
 import { IndexComponent } from './pages/index/index.component';
-import { ClientesComponent } from './pages/cadastro/clientes/clientes.component';
-import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clientes_detalhe.component';
+import { PlanoContratadoComponent } from './pages/plano_contratado/plano_contratado.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    HelloComponent,
+    GoodbyeComponent,
     MenuPrincipalComponent,
     MenuLateralCadastroComponent,
     MenuLateralPermissoesComponent,
@@ -188,8 +191,7 @@ import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clie
     IndexComponent,
     PerfilComponent,
     EmpresaComponent,
-    ClientesComponent,
-    ClientesDetalheComponent,
+    PlanoContratadoComponent,
     CadastroComponent,
     EventosComponent,
     TipoEventosComponent,
