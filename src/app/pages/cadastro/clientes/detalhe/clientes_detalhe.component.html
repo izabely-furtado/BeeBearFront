@@ -1,11 +1,5 @@
-<div class="row" *ngIf="item != null">
-    <div class="col-md-1"></div>
-    <div class="col-md-10">
-        <div class="card flex justify-content-center">
-            <p-breadcrumb class="max-w-full" [model]="items" [home]="home"></p-breadcrumb>
-        </div>
-        <p-card [header]="item.nome_fantasia">
-            <div class="row">    
+            
+            <div class="row" *ngIf="item != null">   
                 <div class="col-6">
 
                     <div class="field">
@@ -46,47 +40,77 @@
                     <div class="field">
                         <label for="fundado_em">Fundado em:</label>
                         <br>
-                        <p-calendar [(ngModel)]="item.fundado_em" dateFormat="dd/mm/yy" required autofocus></p-calendar>
+                        <p-calendar [(ngModel)]="item.empresa.fundado_em" dateFormat="dd/mm/yy" required autofocus></p-calendar>
                         <small class="p-error" *ngIf="submitted && !item.empresa.fundado_em">fundado_em is required.</small>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field">
+                        <label for="fundado_em">Data de Pagamento:</label>
+                        <br>
+                        <p-calendar [(ngModel)]="item.data_proximo_pagamento" dateFormat="dd/mm/yy" required autofocus></p-calendar>
+                        <small class="p-error" *ngIf="submitted && !item.data_proximo_pagamento">fundado_em is required.</small>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field">
+                        <label for="area_atuacao">Plano Contratado:</label>
+                        <input type="text" pInputText id="area_atuacao" [(ngModel)]="item.plano_contratado.tipo" required autofocus />
+                        <small class="p-error" *ngIf="submitted && !item.area_atuacao">CPF is required.</small>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field">
+                        <label for="area_atuacao">Intervalos de Pagamento:</label>
+                        <input type="text" pInputText id="area_atuacao" [(ngModel)]="item.tipo_de_contratacao" required autofocus />
+                        <small class="p-error" *ngIf="submitted && !item.area_atuacao">CPF is required.</small>
                     </div>
                 </div>
                 <div class="col-3">
                     <div class="field">
                         <label for="fundado_em">Vende bebida alcoólica:</label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.vende_alcool"></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.empresa.vende_alcool"></p-inputSwitch>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field">
+                        <label for="fundado_em">Possui Pendência:</label>
+                        <br>
+                        <p-inputSwitch [(ngModel)]="item.possui_pendencia"></p-inputSwitch>
                     </div>
                 </div>
 
 
                  <div class="col-1">
                     <div class="field">
-                        <label>Paleta:</label>
-                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_principal"></p-colorPicker>
+                        <label style="padding-right: 10px;">Paleta:</label>
+                        <p><p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_principal"></p-colorPicker></p>
+                        
                     </div>
                 </div>
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.identidade_visual.paleta.cor_secundaria"></p-colorPicker>
+                        <p><p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_secundaria"></p-colorPicker></p>
                     </div>
                 </div>
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_texto"></p-colorPicker>
+                        <p><p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_texto"></p-colorPicker></p>
                     </div>
                 </div>
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_background"></p-colorPicker>
+                        <p><p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_background"></p-colorPicker></p>
                     </div>
                 </div>
                 <div class="col-1">
                     <div class="field">
                         <label>.</label>
-                        <p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_realce"></p-colorPicker>
+                        <p><p-colorPicker [(ngModel)]="item.empresa.identidade_visual.paleta.cor_realce"></p-colorPicker></p>
                     </div>
                 </div>
 
@@ -97,7 +121,7 @@
 
                 
 
-
+<div  *ngIf="item != null">
                
   <button *ngIf="item.plano_contratado.tipo == 'Starter'" pButton class="p-button-warning" [style]="{'width':'100%'}" (click)="openEndereco()">Plano Contratado: {{item.plano_contratado.tipo}}</button>
   <button *ngIf="item.plano_contratado.tipo == 'Pro'" pButton class="p-button-success" [style]="{'width':'100%'}" (click)="openEndereco()">Plano Contratado: {{item.plano_contratado.tipo}}</button>
@@ -143,16 +167,11 @@
 </p-accordion>
 </div>
 <div class="col-2">
-    <img [src]="'./assets/images/logo/' + item.identidade_visual.logo_fundo_claro" [alt]="item.identidade_visual.logo_fundo_claro" class="block m-auto pb-3" *ngIf="item.identidade_visual.logo_fundo_claro" />
+    <img [src]="'./assets/images/logo/' + item.empresa.identidade_visual.logo_fundo_claro" [alt]="item.empresa.identidade_visual.logo_fundo_claro" class="block m-auto pb-3" *ngIf="item.empresa.identidade_visual.logo_fundo_claro" />
     
 </div>
 </div>
 </p-card>
 
-
-        </p-card>
-
-    </div>
-    <div class="col-md-1"></div>
 </div>
 

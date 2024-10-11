@@ -17,7 +17,7 @@
                         [value]="lista"
                         [rows]="10"
                         [paginator]="true"
-                        [globalFilterFields]="['id', 'nome_fantasia', 'cnpj', 'cnae', 'fundado_em', 'area_atuacao', 'plano_contratado.tipo']"
+                        [globalFilterFields]="['id', 'empresa.nome_fantasia', 'empresa.cnpj', 'plano_contratado.tipo', 'tipo_de_contratacao', 'possui_pendencia']"
                         [tableStyle]="{ 'min-width': '75rem' }"
                         [(selection)]="selecteds"
                         [rowHover]="true"
@@ -49,13 +49,12 @@
                                     <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                                 </th>
                                 <th style="width: 4rem">Imagem</th>
-                                <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
-                                <th pSortableColumn="nome_fantasia">Nome <p-sortIcon field="nome_fantasia"></p-sortIcon></th>
-                                <th pSortableColumn="cnpj">CNPJ <p-sortIcon field="cnpj"></p-sortIcon></th>
-                                <th pSortableColumn="cnae">CNAE <p-sortIcon field="cnae"></p-sortIcon></th>
-                                <th pSortableColumn="fundado_em">Fundado em <p-sortIcon field="fundado_em"></p-sortIcon></th>
-                                <th pSortableColumn="area_atuacao">Área de Atuação<p-sortIcon field="area_atuacao"></p-sortIcon></th>
+
+                                <th pSortableColumn="empresa.nome_fantasia">Nome <p-sortIcon field="empresa.nome_fantasia"></p-sortIcon></th>
+                                <th pSortableColumn="empresa.cnpj">CNPJ <p-sortIcon field="empresa.cnpj"></p-sortIcon></th>
                                 <th pSortableColumn="plano_contratado.tipo">Plano Contratado <p-sortIcon field="plano_contratado.tipo"></p-sortIcon></th>
+                                <th pSortableColumn="tipo_de_contratacao">Tipo de Contratação <p-sortIcon field="tipo_de_contratacao"></p-sortIcon></th>
+                                <th pSortableColumn="possui_pendencia">Possui Pendência <p-sortIcon field="possui_pendencia"></p-sortIcon></th>
                                 
                                 <th style="width: 8rem"></th>
                             </tr>
@@ -65,16 +64,16 @@
                                 <td>
                                     <p-tableCheckbox [value]="item"></p-tableCheckbox>
                                 </td>
-                                <td><img [src]="'./assets/images/logo/' + item.empresa.identidade_visual.logo_fundo_claro" [alt]="item.identidade_visual.logo_fundo_claro" width="50" class="shadow-4" /></td>
-                                <td>{{ item.empresa.id }}</td>
+                                <td><img [src]="'./assets/images/logo/' + item.empresa.identidade_visual.logo_fundo_claro" [alt]="item.empresa.identidade_visual.logo_fundo_claro" width="50" class="shadow-4" /></td>
+                               
                                 <td>{{ item.empresa.nome_fantasia }}</td>
                                 <td>{{ item.empresa.cnpj }}</td>
-                                <td>{{ item.empresa.cnae }}</td>
-                                <td>{{ item.empresa.fundado_em | date:'dd/MM/yyyy'}}</td>
-                                <td>{{ item.empresa.area_atuacao }}</td>
                                 <td>{{ item.plano_contratado.tipo }}</td>
+                                <td>{{ item.tipo_de_contratacao }}</td>
                                 <td>
-                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="acessar(item.id)"></button>
+                                    <p-inputSwitch [(ngModel)]="item.possui_pendencia" disabled></p-inputSwitch>
+                                <td>
+                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="acessar(item)"></button>
                                     <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="delete(item)"></button>
                                 </td>
                             </tr>
@@ -93,4 +92,15 @@
     </div>
     <div class="col-md-1"></div>
 </div>
+
+<p-dialog [(visible)]="dialog" [style]="{ width: '80%' }" header="Detalhes do Cliente" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <app-clientes_detalhe [itemId] = 'item.id'></app-clientes_detalhe>
+        
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="Salvar" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+    </ng-template>
+</p-dialog>
 

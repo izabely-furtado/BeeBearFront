@@ -23,9 +23,9 @@ export class ClientesComponent {
 
   submitted: boolean = false;
 
-  permissoes: TipoPermissaoEnum[] = TipoPermissaoEnumMock.getMockArray();
-
-  constructor(private service: ClienteService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) { }
+  constructor(private service: ClienteService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
+    
+   }
 
   ngOnInit() {
     this.items = [{ label: 'Cadastro', url: './cadastro', target: '_self'}, { label: 'Clientes' }];
@@ -121,7 +121,8 @@ export class ClientesComponent {
     return index;
   }
 
-  acessar(itemId : number) {
-    this.router.navigate([`clientes/detalhe/${itemId}`]);
+  acessar(item: Cliente) {
+    this.item = item
+    this.dialog = true
   }
 }
