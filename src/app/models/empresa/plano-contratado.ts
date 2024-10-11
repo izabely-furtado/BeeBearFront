@@ -112,5 +112,14 @@ export class PlanoContratadoMock {
         return this.lista;
     }
 
+    public static getMockArrayTrio() : PlanoContratado[]{
+        this.lista = [];
+        this.lista.push(PlanoContratadoMock.getMockIniciante());
+        this.lista.push(PlanoContratadoMock.getMockIntermediario());
+        this.lista.push(PlanoContratadoMock.getMockAvancado());
+        
+        return this.lista;
+    }
+
     
 }

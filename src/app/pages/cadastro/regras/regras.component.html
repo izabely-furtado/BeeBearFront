@@ -74,30 +74,8 @@
         
         <p-dialog [(visible)]="regraDialog" [style]="{ width: '80%' }" header="Detalhes da Regra" [modal]="true" styleClass="p-fluid">
             <ng-template pTemplate="content">
-
-                <div class="row">
-                    <div class="col-12">
-                        <div class="field">
-                            <label for="nome">Nome:</label>
-                            <input type="text" pInputText id="nome" [(ngModel)]="item.nome" required autofocus [disabled]="!editando" />
-                            <small class="p-error" *ngIf="submitted && !item.nome">Apelido is required.</small>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="field">
-                            <label for="descricao">Descrição:</label>
-                            <textarea 
-                                rows="5" 
-                                pInputTextarea 
-                                [(ngModel)]="item.descricao">
-                            </textarea>
+                <app-regra_detalhe  [itemId] = 'item.id'></app-regra_detalhe>
                 
-                            <small class="p-error" *ngIf="submitted && !item.descricao">Descrição is required.</small>
-                        </div>
-                    </div>
-                    
-                    
-                </div>
                 
             </ng-template>
             

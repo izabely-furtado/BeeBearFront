@@ -1,247 +1,69 @@
 <div class="row" *ngIf="item != null">
-    <div class="col-md-1"></div>
-    <div class="col-md-10">
-        <div class="card flex justify-content-center">
-            <p-breadcrumb class="max-w-full" [model]="items" [home]="home"></p-breadcrumb>
-        </div>
-        <p-card header="Plano Contratado">
-            <button *ngIf="getTipoStarter()" (click)="verDetalhesPlano()" pButton class="p-button-warning" [style]="{'width':'100%','color':'white', 'text-align':'center'}">
-                <span style="font-weight: bold; font-size: large; padding-left: 15px;">{{item.plano_contratado.tipo}}</span>  
-                <span style="padding-left: 15px; padding-right: 5px;">
-                    <i class="pi pi-star-fill" style="padding-left: 5px;"></i> 
-                    <i class="pi pi-star" style="padding-left: 5px;"></i> 
-                    <i class="pi pi-star" style="padding-left: 5px;"></i>
-                </span>
-            </button>
-            <button *ngIf="getTipoPro()" (click)="verDetalhesPlano()" pButton class="p-button-success" [style]="{'width':'100%','color':'white', 'text-align':'center'}">
-                <span style="font-weight: bold; font-size: large; padding-left: 15px;">{{item.plano_contratado.tipo}}</span> 
-                <span style="padding-left: 15px; padding-right: 5px;">
-                    <i class="pi pi-star-fill" style="padding-left: 5px;"></i> 
-                    <i class="pi pi-star-fill" style="padding-left: 5px;"></i> 
-                    <i class="pi pi-star" style="padding-left: 5px;"></i>
-                </span>
-            </button>
-            <button *ngIf="getTipoPremium()" (click)="verDetalhesPlano()" pButton class="p-button-help" [style]="{'width':'100%','color':'white', 'text-align':'center'}">
-                <span style="font-weight: bold; font-size: large; padding-left: 15px;">{{item.plano_contratado.tipo}}</span> 
-                <span style="padding-left: 15px; padding-right: 5px;">
-                    <i class="pi pi-star-fill" style="padding-left: 5px;"></i> 
-                    <i class="pi pi-star-fill" style="padding-left: 5px;"></i> 
-                    <i class="pi pi-star-fill" style="padding-left: 5px;"></i>
-                </span>
-            </button>
-            <div class="card flex justify-content-center" *ngIf="showDetalhePlano" style=" background-color: #dfe3e7;">
-                <div class="row" style="padding-top: 13px;"> 
                     <div class="col-12">
                         <div class="field" style="padding-left: 13px;">
                             <label for="fundado_em">
                                 Quantidade máxima de usuários permitidos: 
                             </label>
-                            <span style="font-weight: bold; font-size: large; padding-left: 15px;">{{item.plano_contratado.quant_usuarios_max}}</span>
+                            <input type="number" pInputText id="codigo" [(ngModel)]="item.quant_usuarios_max" required autofocus />
                         </div>
                     </div> 
                 <div class="col-2">
                     <div class="field" style="padding-left: 13px;">
                         <label for="fundado_em">
-                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.plano_contratado.gerenciamento_de_permissoes_def"></i>
+                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.gerenciamento_de_permissoes_def"></i>
                             Gerencia permissões: 
                         </label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.plano_contratado.gerenciamento_de_permissoes" disabled></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.gerenciamento_de_permissoes"></p-inputSwitch>
                     </div>
                 </div>
 
                 <div class="col-2">
                     <div class="field">
                         <label for="fundado_em">
-                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.plano_contratado.gerencia_produtos_def"></i>
+                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.gerencia_produtos_def"></i>
                             Gerencia produtos:</label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.plano_contratado.gerencia_produtos" disabled></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.gerencia_produtos"></p-inputSwitch>
                     </div>
                 </div>
 
                 <div class="col-2">
                     <div class="field">
                         <label for="fundado_em">
-                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.plano_contratado.gerencia_parceiros_def"></i>
+                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.gerencia_parceiros_def"></i>
                             Gerencia parceiros:</label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.plano_contratado.gerencia_parceiros" disabled></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.gerencia_parceiros"></p-inputSwitch>
                     </div>
                 </div>
 
                 <div class="col-2">
                     <div class="field">
                         <label for="fundado_em">
-                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.plano_contratado.mostra_ranking_def"></i>
+                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.mostra_ranking_def"></i>
                             Mostra Ranking:</label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.plano_contratado.mostra_ranking" disabled></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.mostra_ranking" disabled></p-inputSwitch>
                     </div>
                 </div>
                 <div class="col-2">
                     <div class="field">
                         <label for="fundado_em">
-                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.plano_contratado.usa_base_dados_bee_bear_def"></i>
+                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.usa_base_dados_bee_bear_def"></i>
                             Usa Base de Dados:</label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.plano_contratado.usa_base_dados_bee_bear" disabled></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.usa_base_dados_bee_bear"></p-inputSwitch>
                     </div>
                 </div>
 
                 <div class="col-2">
                     <div class="field">
                         <label for="fundado_em">
-                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.plano_contratado.mostra_informacoes_gerais_bee_bear_def"></i>
+                            <i class="pi pi-info-circle" style="padding-right: 5px;" [pTooltip]="item.mostra_informacoes_gerais_bee_bear_def"></i>
                             Mostra Informações Gerais:</label>
                         <br>
-                        <p-inputSwitch [(ngModel)]="item.plano_contratado.mostra_informacoes_gerais_bee_bear" disabled></p-inputSwitch>
+                        <p-inputSwitch [(ngModel)]="item.mostra_informacoes_gerais_bee_bear" disabled></p-inputSwitch>
                     </div>
                 </div>
 </div>
-
-</div>
-
-            <p-divider type="solid"></p-divider>
-
-                
-            <div class="row"> 
-                <div class="col-3">
-                    <div class="field">
-                        <label for="cnpj">CNPJ:</label>
-                        <h6>{{item.empresa.cnpj}}</h6>
-                    </div>
-                </div>
-                <div class="col-4">
-
-                    <div class="field">
-                        <label for="razao_social">Razão Social:</label>
-                        <h6>{{item.empresa.razao_social}}</h6>
-                    </div>
-                </div>
-                <div class="col-5">
-                    <div class="field">
-                        <label for="nome_fantasia">Nome Fantasia:</label>
-                        <h6>{{item.empresa.nome_fantasia}}</h6>
-                    </div>
-                </div>
-                
-                <div class="col-3">
-                    <div class="field">
-                        <label for="cnpj">Intervalo de Pagamentos:</label>
-                        <h6>{{item.tipo_de_contratacao}}</h6>
-                    </div>
-                </div>
-                   
-                <div class="col-4">
-                    <div class="field">
-                        <label for="fundado_em">Data do Próximo Pagamento:</label>
-                        <h6>{{item.data_proximo_pagamento | date:'dd/mm/yy'}}</h6>
-                    </div>
-                </div>
-
-                <div class="col-2">
-                    <div class="field">
-                        <label for="nome_fantasia">Valor Contratado:</label>
-                        <h6>R$ {{item.valor_contratado | currency:'BRL'}}</h6>
-                    </div>
-                </div>
-
-                <div class="col-3">
-                    <div class="field">
-                        <label for="fundado_em">Possui Pendência:</label>
-                        <br>
-                        <p-inputSwitch [(ngModel)]="item.possui_pendencia" disabled></p-inputSwitch>
-                    </div>
-                </div>
-
-            </div>
-            <div class="row">
-                <div class="col-6">
-                    <button [disabled]="getTipoStarter()" (click)="openNew()" pButton class="p-button-danger" [style]="{'width':'100%','color':'white', 'text-align':'center'}">
-                        <span style="font-weight: bold; font-size: large; padding-left: 15px;">
-                            <i class="pi pi-angle-double-down" style="padding-right: 5px;"></i>
-                            DOWNGRADE DE CONTRATO</span>  
-                    </button>
-                </div>
-                <div class="col-6">
-                    <button [disabled]="getTipoPremium()" (click)="openNew()" pButton class="p-button" [style]="{'width':'100%','color':'white', 'text-align':'center'}">
-                        <span style="font-weight: bold; font-size: large; padding-left: 15px;">
-                            <i class="pi pi-angle-double-up" style="padding-right: 5px;"></i>
-                            UPGRADE DE CONTRATO</span>  
-                    </button>
-                </div>
-            </div>
-        </p-card>
-    </div>
-</div>
-             
-<p-dialog *ngIf="item != null" [(visible)]="dialog" [style]="{ width: '80%' }" header="Trocar Plano Contratado" [modal]="true" styleClass="p-fluid">
-    <ng-template pTemplate="content">
-        <div class="card">
-            
-            <p-table
-                #dt
-                [value]="planosPossiveis"
-                [rows]="10"
-                [paginator]="false"
-                [globalFilterFields]="['tipo', 'quant_usuarios_max', 'gerenciamento_de_permissoes', 'gerencia_produtos', 'gerencia_parceiros', 'usa_base_dados_bee_bear', 'mostra_ranking', 'mostra_informacoes_gerais_bee_bear']"
-                [tableStyle]="{ 'min-width': '75rem' }"
-                [(selection)]="selecteds"
-                [rowHover]="true"
-                dataKey="id"
-            >
-                
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th pSortableColumn="tipo">Tipo</th>
-                        <th pSortableColumn="quant_usuarios_max">Máximo de Usuários <p-sortIcon field="quant_usuarios_max"></p-sortIcon></th>
-                        <th pSortableColumn="gerenciamento_de_permissoes">
-                            <button pButton pRipple icon="pi pi-key" class="p-button-rounded p-button-warning mr-2" pTooltip="Gerenciamento de Permissões"></button>
-                        </th>
-                        <th pSortableColumn="gerencia_produtos">
-                            <button pButton pRipple icon="pi pi-shopping-cart" class="p-button-rounded p-button-danger mr-2" pTooltip="Gerenciamento de Produtos"></button>
-                        </th>
-                        <th pSortableColumn="gerencia_parceiros">
-                            <button pButton pRipple icon="pi pi-users" class="p-button-rounded p-button-help mr-2" pTooltip="Gerenciamento de Parceiros"></button>
-                        </th>
-                        <th pSortableColumn="usa_base_dados_bee_bear">
-                            <button pButton pRipple icon="pi pi-book" class="p-button-rounded p-button-success mr-2" pTooltip="Usa Base de Dados"></button>
-                        </th>
-                        <th pSortableColumn="mostra_ranking">
-                            <button pButton pRipple icon="pi pi-star" class="p-button-rounded p-button-warning mr-2" pTooltip="Mostra Ranking"></button>
-                        </th>
-                        <th pSortableColumn="mostra_informacoes_gerais_bee_bear">
-                            <button pButton pRipple icon="pi pi-chart-line" class="p-button-rounded p-button-rounded mr-2" pTooltip="Mostra Informações Gerais"></button>
-                        </th>
-                        
-                        <th style="width: 4rem"></th>
-
-
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-item>
-                    <tr>
-                        <td>{{ item.tipo }}</td>
-                        <td>{{ item.quant_usuarios_max }}</td>
-                        <td><p-inputSwitch [(ngModel)]="item.mostra_informacoes_gerais_bee_bear" disabled></p-inputSwitch></td>
-                        <td><p-inputSwitch [(ngModel)]="item.gerencia_produtos" disabled></p-inputSwitch></td>
-                        <td><p-inputSwitch [(ngModel)]="item.gerencia_parceiros" disabled></p-inputSwitch></td>
-                        <td><p-inputSwitch [(ngModel)]="item.usa_base_dados_bee_bear" disabled></p-inputSwitch></td>
-                        <td><p-inputSwitch [(ngModel)]="item.mostra_ranking" disabled></p-inputSwitch></td>
-                        <td><p-inputSwitch [(ngModel)]="item.mostra_informacoes_gerais_bee_bear" disabled></p-inputSwitch></td>
-                        <td>
-                            <button *ngIf="jaPossuiPlano(item.tipo)" pButton pRipple icon="pi pi-gift" class="p-button-rounded p-button-success mr-2" pTooltip="Aderir ao Plano"></button>
-                        </td>
-                    </tr>
-                </ng-template>
-                
-            </p-table>
-        </div>
-
-        
-    </ng-template>
-</p-dialog>
-            
-
-

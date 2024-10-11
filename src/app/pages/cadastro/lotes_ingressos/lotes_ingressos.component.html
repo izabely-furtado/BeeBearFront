@@ -95,7 +95,7 @@
         </ng-template>
     </p-dialog>
 
-    <p-dialog [(visible)]="detalheDialog" [style]="{ width: '80%' }" header="Detalhe de Lista de Desconto Vinculada ao Evento" [modal]="true" styleClass="p-fluid">
+    <p-dialog [(visible)]="detalheDialog" [style]="{ width: '80%' }" header="Detalhe de Lista de Desconto Vinculada" [modal]="true" styleClass="p-fluid">
         <ng-template pTemplate="content">
 
             <app-lote_detalhe_evento_detalhe  [idListaDesconto]="item.id"></app-lote_detalhe_evento_detalhe>

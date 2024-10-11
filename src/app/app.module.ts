@@ -133,6 +133,11 @@ import { ProdutoService } from './services/produto.service';
 import { RegraService } from './services/regras.service';
 import { UsuarioService } from './services/usuario.service';
 import { PermissoesService } from './utils/permissoes.list';
+import { ColaboradorDetalheComponent } from './pages/cadastro/colaboradores/detalhes/colaborador_detalhe.component';
+import { RegraDetalheComponent } from './pages/cadastro/regras/detalhe/regra_detalhe.component';
+import { ProdutoDetalheComponent } from './pages/cadastro/produtos/detalhe/produto_detalhe.component';
+import { PlanoContratadoService } from './services/plano_contratado.service';
+import { ClienteService } from './services/cliente.service';
 
 @NgModule({
   declarations: [
@@ -163,8 +168,11 @@ import { PermissoesService } from './utils/permissoes.list';
     ProdutosFaturamentoComponent,
     FaturamentoComponent,
     ProdutoComponent,
+    ProdutoDetalheComponent,
     ColaboradorComponent,
+    ColaboradorDetalheComponent,
     RegrasComponent,
+    RegraDetalheComponent,
     CuponsComponent,
     CupomDetalheComponent,
     LotesIngressosComponent,
@@ -275,7 +283,9 @@ import { PermissoesService } from './utils/permissoes.list';
     UsuarioService,
     RegraService,
     ParceiroService,
-    PermissoesService
+    PermissoesService,
+    ClienteService,
+    PlanoContratadoService
   ],
   bootstrap: [AppComponent]
 })

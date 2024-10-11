@@ -31,8 +31,6 @@ export class RegrasComponent {
 
   editando: boolean = false;
 
-  permissoes: TipoPermissaoEnum[] = TipoPermissaoEnumMock.getMockArray();
-
   private yourIdEmpresa: number = 1;
   private yourIdEvento: string = "";
   @Input() set idEvento(id: string) { this.yourIdEvento = id; }
@@ -142,10 +140,6 @@ export class RegrasComponent {
       this.lista = [...this.lista];
       this.regraDialog = false;
     }
-  }
-
-  getAllPermissions() : void {
-    this.listaPermissoes = TipoPermissaoEnumMock.getMockArray();
   }
 
   getTiposOrigem(): TipoOrigemEnum[] {

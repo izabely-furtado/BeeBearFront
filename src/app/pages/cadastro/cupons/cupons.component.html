@@ -81,7 +81,7 @@
         </p-table>
     </div>
     
-    <p-dialog [(visible)]="cupomDialog" [style]="{ width: '80%' }" header="Detalhes do Cupom do Evento" [modal]="true" styleClass="p-fluid">
+    <p-dialog [(visible)]="cupomDialog" [style]="{ width: '80%' }" header="Detalhes do Cupom" [modal]="true" styleClass="p-fluid">
         <ng-template pTemplate="content">
 
             <app-cupom_detalhe  [idCupom]="item.id"></app-cupom_detalhe>

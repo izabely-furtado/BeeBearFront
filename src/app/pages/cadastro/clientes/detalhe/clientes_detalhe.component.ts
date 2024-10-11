@@ -32,11 +32,7 @@ export class ClientesDetalheComponent {
         this.yourId = params['id'];
       });
   
-      this.items = [{ label: 'Clientes', url: './clientes', target: '_self'}, 
-                    { label: 'Detalhe do Cliente' }];
-  
-      this.home = { icon: 'pi pi-home', routerLink: '/' };
-        
+      
     }
 
     getItem(idCliente: number) {

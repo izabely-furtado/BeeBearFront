@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Cliente } from 'app/models/empresa/cliente';
 import { PlanoContratado, PlanoContratadoMock } from 'app/models/empresa/plano-contratado';
 import { TipoPlanoContratadoEnum } from 'app/models/enum/tipo-plano-contratado.enum';
-import { ClienteService } from 'app/services/cliente.service';
+import { PlanoContratadoService } from 'app/services/plano_contratado.service';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 
 @Component({
@@ -17,15 +16,17 @@ export class PlanoContratoComponent {
   valid = false;
   dialog: boolean = false
 
-  item?: Cliente;
+  item?: PlanoContratado;
   items: MenuItem[] | undefined;
+  lista?: PlanoContratado[]
+  selecteds!: PlanoContratado[] | null;
 
   planosPossiveis?: PlanoContratado[]
 
   showDetalhePlano: boolean = false;
 
     home: MenuItem | undefined;
-    constructor(private service: ClienteService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
+    constructor(private service: PlanoContratadoService, private messageService: MessageService, private confirmationService: ConfirmationService, private route: ActivatedRoute, private router: Router) {
       this.getItem(1);
      }
 
@@ -35,12 +36,29 @@ export class PlanoContratoComponent {
       this.home = { icon: 'pi pi-home', routerLink: '/' };
 
       this.planosPossiveis = [PlanoContratadoMock.getMockIniciante(), PlanoContratadoMock.getMockIntermediario(), PlanoContratadoMock.getMockAvancado()]
-        
+      this.getAll() 
         
     }
 
+    getAll() {
+      this.service.getAllPlanoContratadosTrio().subscribe(
+        data => {
+          this.lista = data
+        },
+        error => {
+          // Handle the error in case of failure
+          console.error('Error fetching states:', error);
+        }
+      )
+    }
+
+    edit(item: PlanoContratado) {
+      this.item = { ...item };
+      this.dialog = true;
+    }
+
     getItem(idEmpresa: number) {
-      this.service.getClienteById(+idEmpresa).subscribe(
+      this.service.getPlanoContratadoById(+idEmpresa).subscribe(
         data => {
           this.item = data
         },
@@ -64,16 +82,16 @@ export class PlanoContratoComponent {
       this.showDetalhePlano = !this.showDetalhePlano
     }
 
-    getTipoStarter(): boolean {
-      return this.item?.plano_contratado?.tipo == TipoPlanoContratadoEnum.iniciante
+    getTipoStarter(item: PlanoContratado): boolean {
+      return item?.tipo == TipoPlanoContratadoEnum.iniciante
     }
 
-    getTipoPro(): boolean {
-      return this.item?.plano_contratado?.tipo == TipoPlanoContratadoEnum.intermediário
+    getTipoPro(item: PlanoContratado): boolean {
+      return item?.tipo == TipoPlanoContratadoEnum.intermediário
     }
 
-    getTipoPremium(): boolean {
-      return this.item?.plano_contratado?.tipo == TipoPlanoContratadoEnum.avançado
+    getTipoPremium(item: PlanoContratado): boolean {
+      return item?.tipo == TipoPlanoContratadoEnum.avançado
     }
 
     openNew() {
@@ -81,7 +99,7 @@ export class PlanoContratoComponent {
     }
 
     jaPossuiPlano(tipo : TipoPlanoContratadoEnum): boolean{
-      return this.item?.plano_contratado?.tipo != tipo
+      return this.item?.tipo != tipo
     }
 
     
