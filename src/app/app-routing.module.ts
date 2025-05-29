@@ -22,9 +22,11 @@ import { PlanoContratoComponent } from './pages/cadastro/planos_contrato/planos_
 import { ClientesComponent } from './pages/cadastro/clientes/clientes.component';
 import { ClientesDetalheComponent } from './pages/cadastro/clientes/detalhe/clientes_detalhe.component';
 import { PlanoContratoDetalheComponent } from './pages/cadastro/planos_contrato/detalhe/plano_contrato_detalhe.component';
+import { LoginComponent } from './pages/login/login.component';
 
 const routes: Routes = [
   { path: '', component: IndexComponent },
+  { path: 'login', component: LoginComponent },
   { path: 'perfil', component: PerfilComponent },
   { path: 'empresa', component: EmpresaComponent },
   { path: 'eventos', component: EventosComponent },

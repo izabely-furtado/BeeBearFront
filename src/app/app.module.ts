@@ -138,6 +138,7 @@ import { RegraDetalheComponent } from './pages/cadastro/regras/detalhe/regra_det
 import { ProdutoDetalheComponent } from './pages/cadastro/produtos/detalhe/produto_detalhe.component';
 import { PlanoContratadoService } from './services/plano_contratado.service';
 import { ClienteService } from './services/cliente.service';
+import { LoginComponent } from './pages/login/login.component';
 
 @NgModule({
   declarations: [
@@ -151,6 +152,7 @@ import { ClienteService } from './services/cliente.service';
     FooterComponent,
     BackgroundCloudsComponent,
     IndexComponent,
+    LoginComponent,
     PerfilComponent,
     EmpresaComponent,
     ClientesComponent,

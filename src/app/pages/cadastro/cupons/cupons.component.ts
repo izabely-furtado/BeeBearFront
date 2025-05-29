@@ -1,17 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { Evento } from 'app/models/evento/evento';
+import { ActivatedRoute } from '@angular/router';
+import { Cupom } from 'app/models/desconto/cupom';
 import { TipoPermissaoEnum, TipoPermissaoEnumMock } from 'app/models/enum/tipo-permissao.enum';
-import { EventoService } from 'app/services/evento.service';
+import { CupomService } from 'app/services/cupons.service';
 import { GeralUtil } from 'app/utils/geral.util';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
-import { ActivatedRoute } from '@angular/router';
-import { TipoEventoEnum, TipoEventoEnumMock } from 'app/models/enum/tipo-evento.enum';
-import { StatusEventoEnumMock } from 'app/models/enum/status-evento.enum';
-import { EnderecoService } from 'app/services/endereco.service';
-import { Endereco } from 'app/models/endereco/endereco';
-import { Cupom } from 'app/models/desconto/cupom';
-import { CupomService } from 'app/services/cupons.service';
-import { TipoDescontoEnum } from 'app/models/enum/tipo-desconto.enum';
 
 @Component({
   selector: 'app-cupons',
@@ -32,8 +25,6 @@ export class CuponsComponent {
   submitted: boolean = false;
 
   editando: boolean = false;
-
-  permissoes: TipoPermissaoEnum[] = TipoPermissaoEnumMock.getMockArray();
 
   private yourIdEmpresa: number = 1;
   private yourIdEvento: string = "";

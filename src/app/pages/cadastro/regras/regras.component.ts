@@ -1,13 +1,11 @@
 import { Component, Input } from '@angular/core';
-import { Evento } from 'app/models/evento/evento';
-import { TipoPermissaoEnum, TipoPermissaoEnumMock } from 'app/models/enum/tipo-permissao.enum';
-import { EventoService } from 'app/services/evento.service';
+import { ActivatedRoute } from '@angular/router';
+import { TipoOrigemEnum, TipoOrigemEnumMock } from 'app/models/enum/tipo-origem.enum';
+import { TipoPermissaoEnum } from 'app/models/enum/tipo-permissao.enum';
+import { Regra } from 'app/models/regra';
+import { RegraService } from 'app/services/regras.service';
 import { GeralUtil } from 'app/utils/geral.util';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
-import { ActivatedRoute } from '@angular/router';
-import { RegraService } from 'app/services/regras.service';
-import { Regra } from 'app/models/regra';
-import { TipoOrigemEnum, TipoOrigemEnumMock } from 'app/models/enum/tipo-origem.enum';
 
 @Component({
   selector: 'app-regras',

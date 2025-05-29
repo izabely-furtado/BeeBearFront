@@ -1,15 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { Evento } from 'app/models/evento/evento';
-import { TipoPermissaoEnum, TipoPermissaoEnumMock } from 'app/models/enum/tipo-permissao.enum';
-import { EventoService } from 'app/services/evento.service';
-import { GeralUtil } from 'app/utils/geral.util';
-import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 import { ActivatedRoute } from '@angular/router';
-import { TipoOrigemEnumMock, TipoOrigemEnum } from 'app/models/enum/tipo-origem.enum';
 import { Cupom } from 'app/models/desconto/cupom';
-import { CupomService } from 'app/services/cupons.service';
 import { Desconto } from 'app/models/desconto/desconto';
 import { TipoDescontoEnum, TipoDescontoEnumMock } from 'app/models/enum/tipo-desconto.enum';
+import { TipoOrigemEnum, TipoOrigemEnumMock } from 'app/models/enum/tipo-origem.enum';
+import { TipoPermissaoEnum } from 'app/models/enum/tipo-permissao.enum';
+import { CupomService } from 'app/services/cupons.service';
+import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-cupom_detalhe',
@@ -27,8 +24,7 @@ export class CupomDetalheComponent {
   lista!: Cupom[];
   listaPermissoes!: TipoPermissaoEnum[];
   listaTipoDesconto!: TipoDescontoEnum[];
-  selectedsPermissions!: TipoPermissaoEnum[] | null;
-
+  
   submitted: boolean = false;
 
   private yourIdEmpresa: number = 1;
