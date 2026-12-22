@@ -8,7 +8,7 @@
     "mock": "ng serve --configuration=mock",
     "development": "ng serve --configuration=development",
     "production": "ng serve --configuration=production",
-    "build": "ng build",
+    "build": "ng build --configuration mock --base-href /BeeBearFront/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

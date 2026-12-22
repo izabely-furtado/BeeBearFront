@@ -24,8 +24,11 @@ jobs:
     - name: Build Angular app
       run: npm run build
 
+    - name: Copiar index para 404
+      run: cp dist/bee-bear-front/index.html dist/bee-bear-front/404.html
+
     - name: Deploy to GitHub Pages
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./dist/src
+        publish_dir: ./dist/bee-bear-front
